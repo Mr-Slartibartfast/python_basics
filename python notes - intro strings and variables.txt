@@ -1,0 +1,203 @@
+===============================================================================================================
+Python Notes
+===============================================================================================================
+#variables
+
+# checking the data type of a variable
+
+developer = 'Devin'
+
+print(type(developer)) # <class 'str'> # you must provide the argument in type()
+
+>>> var_age = 40
+>>> print(type(var_age))
+<class 'int'> # This is what was actually printed in the terminal
+
+There will be times in your program when you need to verify that a particular variable is a specific type before performing operations on it. 
+This is where the isinstance() function comes in handy.
+
+>>> account_balance = '12'
+>>> isinstance(account_balance, int)
+False
+>>> account_balance = 12
+>>> isinstance(account_balance, int)
+True
+>>> isinstance(account_balance, (int,float))
+True
+===============================================================================================================
+# strings
+
+# escaping characters in strings
+\n: a newline
+\t: a tab
+\\: a single backslash
+
+print('Hello\nworld')
+# Hello
+# world
+
+print('Name:\tAlice')  # Name:   Alice
+print('C:\\Users\\Alice')  # C:\Users\Alice
+
+# checking if characters are in a string
+
+my_str = 'Hello world'
+
+print('Hello' in my_str)  # True
+print('hey' in my_str)    # False
+print('hi' in my_str)    # False
+print('e' in my_str)  # True
+print('f' in my_str)  # False
+
+# length of a string
+
+my_str = 'Hello world'
+print(len(my_str))  # 11
+
+# indexing strings 
+
+my_str = "Hello world"
+
+print(my_str[0])  # H
+print(my_str[6])  # w
+
+my_str = 'Hello world'
+print(my_str[-1])  # d
+print(my_str[-2]) # l
+
+# concatenating strings
+
+my_str_1 = 'Hello'
+my_str_2 = "World"
+
+str_plus_str = my_str_1 + ' ' + my_str_2
+print(str_plus_str) # Hello World
+
+# repeating strings 
+
+sound = 'ha'
+repeated_sound = sound * 3
+print(repeated_sound) # hahaha
+
+# you must convert ints into string before concatenating - python will only concatenate strings 
+
+name = 'John Doe'
+age = 26
+
+name_and_age = name + str(age)
+print(name_and_age) # John Doe26
+
+# augmented assignment operator for concatenation - performs both concatenation and assignment in one step
+
+name = 'John Doe'
+age = 26
+
+name_and_age = name  # Start with the name
+name_and_age += str(age)  # Append the age as string
+
+print(name_and_age)  # John Doe26
+
+# you can use *= to repeat assignment 
+
+sound = 'ha'
+sound *= 3
+print(sound) # hahaha
+
+# The process of inserting variables and expressions into a string is called string interpolation
+
+# Python has a category of string called f-strings (short for formatted string literals), which allows you to handle interpolation with a compact and readable syntax
+
+# F-strings start with f (either lowercase or uppercase) before the quotes, and allow you to embed variables or expressions inside replacement fields indicated by curly braces ({})
+
+name = 'John Doe'
+age = 26
+name_and_age = f'My name is {name} and I am {age} years old'
+print(name_and_age) # My name is John Doe and I am 26 years old
+
+num1 = 5
+num2 = 10
+print(f'The sum of {num1} and {num2} is {num1 + num2}') # The sum of 5 and 10 is 15
+
+>>> name = 'John Doe'
+>>> age = 26
+>>> name_and_age = f'My name is {name} and I am {26}'
+>>> print(name_and_age)
+My name is John Doe and I am 26
+
+# string slicing 
+
+# string[start:stop]
+
+my_str = 'Hello World'
+print(my_str[1:4]) # ell
+
+# the stop index is non-inclusive, so [1:4] just extracted the characters from index 1, and up to, but not including, the character at index 4.
+# you can omit the start and stop indicies, and python will default to 0 or the end of the string respectively
+
+my_str = 'Hello world'
+print(my_str[:7])  # Hello w
+
+my_str = 'Hello world'
+print(my_str[8:])  # rld
+
+# string slicing does not alter the variable
+
+my_str = 'Hello world'
+print(my_str[8:])  # rld
+print(my_str)  # Hello world
+
+# omitting start and stop will display the whole string 
+
+my_str = 'Hello world'
+print(my_str[:])  # Hello world
+
+# Apart from the start and stop indices, there's also an optional step parameter, which is used to specify the increment between each index in the slice
+
+my_str = 'Hello world'
+print(my_str[0:11:2])  # Hlowrd
+
+my_str = 'Hello world'
+print(my_str[::-1]) # dlrow olleH
+
+# upper() returns a new string with all characters converted to uppercase
+
+my_str = 'hello world'
+
+uppercase_my_str = my_str.upper()
+print(uppercase_my_str)  # HELLO WORLD
+
+# lower() returns a string with all lowercase characters
+
+my_str = 'Hello World'
+
+lowercase_my_str = my_str.lower()
+print(lowercase_my_str)  # hello world
+
+
+# strip(): Returns a new string with the specified leading and trailing characters removed. If no argument is passed it removes leading and trailing whitespace
+
+my_str = '  hello world  '
+
+trimmed_my_str = my_str.strip()
+print(trimmed_my_str)  # hello world
+
+# replace(old, new): Returns a new string with all occurrences of old replaced by new
+
+my_str = 'hello world'
+
+replaced_my_str = my_str.replace('hello', 'hi')
+print(replaced_my_str)  # hi world
+
+# split(separator): Splits a string on a specified separator into a list of strings. A list groups values between square brackets. If no separator is specified, split() splits on whitespace
+
+my_str = 'hello world'
+
+split_words = my_str.split()
+print(split_words)  # ['hello', 'world']
+
+# join(): Joins the strings in a collection into a single string with a separator
+
+my_list = ['hello', 'world']
+
+joined_my_str = ' '.join(my_list)
+print(joined_my_str)  # hello world
